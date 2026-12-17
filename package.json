@@ -1,0 +1,14 @@
+{
+  "name": "myphotos-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MyPhotos Full Stack Photo Storage Application (MERN + ImageKit)",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix server run dev",
+    "start:backend": "npm --prefix server run start"
+  }
+}
