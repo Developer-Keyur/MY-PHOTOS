@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
+const defaultApiUrl = import.meta.env.PROD
+  ? 'https://my-photos-neon.vercel.app/api'
+  : 'http://localhost:5000/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || defaultApiUrl)
   .trim()
   .replace(/\/+$/, '');
 const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;

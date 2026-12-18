@@ -6,10 +6,11 @@ dist/
 dist-ssr/
 build/
 
-# Environment & secrets (keep .env.example templates)
+# Environment & secrets (keep .env.example and public .env.production templates)
 .env
 .env.*
 !.env.example
+!.env.production
 
 # Logs & debug files
 logs/
@@ -42,3 +43,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
