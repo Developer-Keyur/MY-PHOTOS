@@ -25,10 +25,6 @@ const HomePage = () => {
         {/* Hero Section */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-50 text-red-600 text-xs font-medium">
-              Smart Cloud Photo Storage
-            </span>
-
             <h1 className="font-heading text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
               Your memories, organized and accessible anywhere.
             </h1>
