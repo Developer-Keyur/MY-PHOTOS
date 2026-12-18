@@ -16,7 +16,7 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const app = express();
 
 // Build allowed CORS origins from CLIENT_URL (supports comma-separated list)
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const allowedOrigins = (process.env.CLIENT_URL || '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
@@ -27,12 +27,31 @@ app.use(
       // Allow requests with no Origin header (curl, server-to-server, mobile)
       if (!origin) return callback(null, true);
       const normalized = origin.replace(/\/+$/, '');
-      if (allowedOrigins.includes(normalized)) {
+
+      if (
+        normalized === 'http://localhost:5173' ||
+        allowedOrigins.includes('*') ||
+        allowedOrigins.includes(normalized)
+      ) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
+
+      // Allow Vercel deployment/preview URLs when CLIENT_URL is not yet configured on Vercel
+      if (
+        process.env.VERCEL === '1' &&
+        allowedOrigins.length === 0 &&
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
+      ) {
+        return callback(null, true);
+      }
+
+      const corsErr = new Error(`CORS blocked for origin: ${origin}`);
+      corsErr.statusCode = 403;
+      return callback(corsErr);
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 app.use(express.json());
@@ -81,6 +100,10 @@ app.use((err, req, res, next) => {
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map((val) => val.message);
     return res.status(400).json({ message: messages.join(', ') });
+  }
+
+  if (err.code === 11000) {
+    return res.status(409).json({ message: 'An account with this email already exists.' });
   }
 
   res.status(err.statusCode || 500).json({
